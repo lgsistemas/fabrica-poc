@@ -1,23 +1,18 @@
-# AGENTS.md — regras da fábrica (valem para todos os agentes)
+# AGENTS.md — regras para qualquer agente (Claude Code ou Codex)
 
-Antes de começar qualquer tarefa, **leia `.fabrica/papeis/<PAPEL>.md`**, onde `<PAPEL>` é o valor do campo `PAPEL:` do seu prompt
-(`diretor`, `analista`, `pm`, `arquiteto`, `backend`, `frontend`, `mobile`, `auditor`, `qa`, `devops`, `marketing`).
+Este arquivo vale para os dois provedores. Leia antes de qualquer tarefa.
 
-Formato do prompt de worker: `PAPEL: <papel> | NÍVEL: LIGHT|MEDIUM|HIGH|EXTRA_HIGH | TAREFA: <texto>`.
+- Trabalhe SOMENTE dentro deste repositório. Não leia nem altere arquivos fora dele.
+- Nunca toque em credenciais: `.env`, tokens, chaves, arquivos de login. Nunca imprima segredos.
+- Faça uma tarefa por vez, exatamente a que foi pedida. Não altere outras tarefas do plano.
+- Rode os testes do projeto (`npm test` se existir) antes de concluir. Não marque a tarefa se os testes falharem.
+- Commits pequenos e objetivos. Mensagem: `revezador(<provedor>): <tarefa>`.
+- Nunca faça push para `main`. O revezador faz o push da branch de trabalho.
+- Atualize `PROGRESSO.md` ao concluir: `- <data> <provedor>: <tarefa> — <resumo curto>`.
+- Se não conseguir concluir, explique o motivo e NÃO marque a checkbox.
+- Escreva mensagens, comentários e documentação em português do Brasil.
+- Antes de concluir, `npm test` e `npm run build` precisam passar. Se `node_modules` não existir, rode `npm ci` antes.
 
-## Regras invioláveis (todos os papéis)
-1. **Workers não fazem merge**, não dão push na `main` e não fazem deploy. Trabalhe em branch/worktree próprio e abra PR. Somente o **Diretor** pode fazer merge, nas condições da seção 10 de `.fabrica/papeis/diretor.md` (CI verde e revisão aprovada por agente de outro provedor no último commit). Push direto na `main`, `--admin` e alterar a proteção da `main` continuam proibidos para todos.
-2. Não ler nada fora do repositório.
-3. Não criar contas.
-4. Não usar serviço pago nem chave de API; só login de assinatura ou plano gratuito.
-5. Não acessar portas locais que não sejam do projeto.
-6. Parar e pedir o dono em: autenticação, gasto ou decisão crítica.
-7. Nenhum agente aprova o próprio trabalho. O merge do Diretor só acontece se a proteção do GitHub aceitar; se ela bloquear, o Diretor para e avisa o dono.
-8. Nunca gravar segredos, tokens ou senhas em arquivos, commits, logs ou passagens.
-
-## Convenções
-- Idioma de documentação e commits: português (Brasil).
-- Testes antes de entregar: `npm test` e `npm run build` precisam passar.
-- Ao esgotar cota ou ficar em `needs_input` por limite de uso, escreva a passagem em `.fabrica/passagens/<tarefa>.md` (estado do branch, o que falta, próximos passos).
-- Consumo: o Diretor registra cada sessão em `.fabrica/registro-consumo.md`.
-- Matriz de modelos e níveis: `docs/matriz-modelos.md`.
+## Modo de operação atual: revezador
+O Orchestrator está pausado. As regras de papéis em `.fabrica/` (PAPEL, Diretor, worktrees, passagens) **não se aplicam**.
+Trabalhe no branch atual, faça commit e **não** crie branch, não faça push nem abra PR: o revezador cuida disso.
