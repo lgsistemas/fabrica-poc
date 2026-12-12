@@ -22,11 +22,12 @@ export type ItemLista = { texto: string; destaque: boolean };
 export type Resumo = { total: string; itens: ItemLista[] };
 
 export function montarResumo(lista: Assinatura[], hoje: Date, dias = 7): Resumo {
-  const vencendo = new Set(vencendoEm(lista, hoje, dias).map((a) => a.id));
+  const dataLocalEmUTC = new Date(Date.UTC(hoje.getFullYear(), hoje.getMonth(), hoje.getDate()));
+  const vencendo = new Set(vencendoEm(lista, dataLocalEmUTC, dias));
   const textos = montarLista(lista);
   return {
     total: `Total mensal: ${formatarReais(totalMensal(lista))}`,
-    itens: lista.map((a, i) => ({ texto: textos[i], destaque: vencendo.has(a.id) })),
+    itens: lista.map((a, i) => ({ texto: textos[i], destaque: vencendo.has(a) })),
   };
 }
 

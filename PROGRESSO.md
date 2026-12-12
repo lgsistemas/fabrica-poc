@@ -8,3 +8,4 @@ Regras: uma linha por tarefa concluída, sempre no fim do arquivo, no formato
 
 - 2026-12-12 claude: Mostrar na página inicial lista com 4 assinaturas de exemplo — montarLista/formatarReais em src/main.ts, renderização no DOM e testes em tests/lista.test.ts
 - 2026-12-12 claude: Exibir total mensal acima da lista e destacar vencimentos em 7 dias — montarResumo em src/main.ts (totalMensal + vencendoEm) com testes em tests/lista.test.ts
+- 2026-12-12 codex: Corrigir apontamentos da revisão: o destaque de vencimentos usa UTC em vez da data local e marca incorretamente assinaturas com IDs repetidos. — data local no resumo e destaque por assinatura

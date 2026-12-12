@@ -18,7 +18,7 @@ describe("montarLista", () => {
 });
 
 describe("montarResumo", () => {
-  const hoje = new Date("2026-12-10T00:00:00Z");
+  const hoje = new Date(2026, 11, 10);
 
   it("mostra o total mensal calculado com totalMensal", () => {
     expect(montarResumo(assinaturasExemplo, hoje).total).toBe("Total mensal: R$ 171,69");
@@ -27,5 +27,23 @@ describe("montarResumo", () => {
   it("destaca somente as assinaturas que vencem nos próximos 7 dias", () => {
     const itens = montarResumo(assinaturasExemplo, hoje).itens;
     expect(itens.map((i) => i.destaque)).toEqual([false, true, false, false]);
+  });
+
+  it.each([new Date(2026, 11, 5, 0, 30), new Date(2026, 11, 5, 23, 30)])(
+    "destaca o vencimento do dia local perto da meia-noite (%s)",
+    (data) => {
+      const itens = montarResumo(assinaturasExemplo, data, 0).itens;
+      expect(itens.map((item) => item.destaque)).toEqual([true, false, false, false]);
+    },
+  );
+
+  it("avalia separadamente assinaturas com o mesmo ID", () => {
+    const lista = [
+      { id: "1", nome: "Spotify", valorMensal: 21.9, vencimentoDia: 12 },
+      { id: "1", nome: "Netflix", valorMensal: 39.9, vencimentoDia: 5 },
+    ];
+
+    const itens = montarResumo(lista, hoje).itens;
+    expect(itens.map((item) => item.destaque)).toEqual([true, false]);
   });
 });
