@@ -47,3 +47,9 @@ describe("montarResumo", () => {
     expect(itens.map((item) => item.destaque)).toEqual([true, false]);
   });
 });
+
+describe("fuso horário dos testes", () => {
+  it("roda em fuso diferente de UTC para pegar regressões perto da meia-noite", () => {
+    expect(new Date(2026, 11, 5, 23, 30).getTimezoneOffset()).not.toBe(0);
+  });
+});

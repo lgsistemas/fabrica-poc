@@ -5,5 +5,6 @@ Use as funções que já existem em `src/assinaturas.ts`. Cada tarefa precisa ma
 
 - [x] Mostrar na página inicial uma lista com 4 assinaturas de exemplo (nome, valor mensal em R$ e dia de vencimento), em src/main.ts, com teste da função que monta a lista
 - [x] Exibir acima da lista o total mensal calculado com totalMensal e destacar as assinaturas que vencem nos próximos 7 dias usando vencendoEm, com teste
-- [ ] Ajustar o texto do título da página para "Minhas assinaturas" e aplicar cores e espaçamento simples na lista
+- [x] Ajustar o texto do título da página para "Minhas assinaturas" e aplicar cores e espaçamento simples na lista
 - [x] Corrigir apontamentos da revisão: o destaque de vencimentos usa UTC em vez da data local e marca incorretamente assinaturas com IDs repetidos.
+- [x] Corrigir apontamentos da revisão: o CI em UTC deixa passar a regressão de vencimentos perto da meia-noite

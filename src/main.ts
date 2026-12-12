@@ -35,6 +35,8 @@ if (typeof document !== "undefined") {
   const app = document.getElementById("app");
   if (app) {
     const resumo = montarResumo(assinaturasExemplo, new Date());
+    const titulo = document.createElement("h1");
+    titulo.textContent = "Minhas assinaturas";
     const total = document.createElement("p");
     total.textContent = resumo.total;
     const ul = document.createElement("ul");
@@ -47,6 +49,6 @@ if (typeof document !== "undefined") {
       }
       ul.appendChild(li);
     }
-    app.replaceChildren(total, ul);
+    app.replaceChildren(titulo, total, ul);
   }
 }
