@@ -125,3 +125,10 @@ O Diretor pode fazer o merge de um PR com `gh pr merge <n> --repo lgsistemas/fab
 5. Antes do merge, registre a linha no registro de consumo (resultado `merge`, com o SHA revisado) e no relatório do lote, **por PR**.
 
 Se o GitHub recusar (por exemplo `REVIEW_REQUIRED`: a proteção exige aprovação de outra pessoa e a revisão do agente sai como `COMMENTED`), **não tente de novo nem contorne**: registre o motivo, deixe o PR aberto e avise o dono.
+
+### 11. Revisão cruzada por worker (decisão do dono, 2026-12-12)
+Os revisores internos (`ao review trigger`) do Codex e do agy não concluem de forma confiável (turn_ended_without_submit, ou sem veredito por mais de 20 min; ver limitações L10). Por isso a revisão cruzada da seção 10 pode ser feita por uma sessão **worker normal** do provedor oposto ao autor:
+`ao spawn --harness <h> --model <m> --effort medium --name auditor-pr<n> --prompt "PAPEL: auditor | NÍVEL: MEDIUM | TAREFA: revise o PR #<n> de lgsistemas/fabrica-poc no commit <sha>: leia o diff (gh pr diff), rode npm.cmd test e npm.cmd run build num checkout limpo desse commit e publique o parecer com gh pr review <n> --repo lgsistemas/fabrica-poc --comment --body '<parecer>'. O parecer deve citar o SHA, dizer APROVADO ou ALTERAÇÕES NECESSÁRIAS, e listar achados com arquivo/linha. Não altere código, não faça merge."`
+- O parecer vale como revisão cruzada se (a) o provedor do worker é diferente do autor, (b) cita o SHA que é o último commit do PR e diz APROVADO, (c) não há achado bloqueante em aberto. Vale como "aprovando" para a condição 2 da seção 10, mesmo saindo como COMMENTED no GitHub.
+- Se o PR receber commit novo (inclusive o de `update-branch`), a revisão continua valendo quando o diff do próprio PR não mudou; mudança de conteúdo exige nova revisão.
+- Autor Claude: revisor Codex. Autor Codex: revisor Claude. Autor agy: revisor Claude ou Codex. Segurança/autenticação/pagamento/infraestrutura: nunca só agy.
